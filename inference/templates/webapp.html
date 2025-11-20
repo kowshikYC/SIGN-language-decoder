@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Recognition - AI Powered Sign Language</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .video-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        #videoFeed {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .predictions-title {
+            font-size: 1.3em;
+            margin: 20px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .prediction-item {
+            margin-bottom: 12px;
+        }
+
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .prediction-label {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .prediction-confidence {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .confidence-bar-container {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .confidence-high { background: linear-gradient(90deg, #10b981, #34d399); }
+        .confidence-med { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .confidence-low { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sentence-display {
+            min-height: 100px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .sentence-word {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            margin: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .btn-success { background: linear-gradient(135deg, #10b981, #34d399); color: white; }
+        .btn-warning { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: white; }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #f87171); color: white; }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            opacity: 0.95;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .slider-value {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ISL Recognition AI</h1>
+            <p class="subtitle">Real-time Indian Sign Language Recognition with AI-powered Speech</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- Left: Video & Predictions -->
+            <div class="video-section">
+                <div class="glass-card">
+                    <div class="video-container">
+                        <img id="videoFeed" src="" alt="Video Feed">
+                    </div>
+
+                    <h3 class="predictions-title">Top Predictions</h3>
+                    <div id="predictionsContainer">
+                        <div>Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Controls & Sentence -->
+            <div class="side-panel">
+                <!-- Sentence Builder -->
+                <div class="glass-card">
+                    <h3>Sentence Builder</h3>
+                    <div class="sentence-display" id="sentenceDisplay">
+                        <em style="opacity: 0.5;">Your sentence will appear here...</em>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-success" onclick="addWord()">
+                            Add Word
+                        </button>
+                        <button class="btn btn-warning" onclick="deleteLast()">
+                            Delete
+                        </button>
+                        <button class="btn btn-primary" onclick="speakSentence()">
+                            Speak All
+                        </button>
+                        <button class="btn btn-danger" onclick="clearSentence()">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Speech Controls -->
+                <div class="glass-card controls-section">
+                    <h3>Speech Controls</h3>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <input type="checkbox" id="speechEnabled" checked onchange="updateSettings()">
+                            Enable Text-to-Speech
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <input type="checkbox" id="autoSpeak" onchange="updateSettings()">
+                            Auto-speak predictions
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            Volume: <span class="slider-value" id="volumeValue">80%</span>
+                        </label>
+                        <input type="range" min="0" max="100" value="80" class="slider" id="volumeSlider" oninput="updateVolume()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPredictions = [];
+        let currentSentence = [];
+
+        // Update video feed
+        function updateFrame() {
+            fetch('/get_frame')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.frame) {
+                        document.getElementById('videoFeed').src = 'data:image/jpeg;base64,' + data.frame;
+                        currentPredictions = data.predictions || [];
+                        currentSentence = data.sentence || [];
+                        
+                        updatePredictions();
+                        updateSentence();
+                    }
+                })
+                .catch(error => console.error('Error:', error))
+                .finally(() => {
+                    setTimeout(updateFrame, 100); // 10 FPS
+                });
+        }
+
+        // Update predictions display
+        function updatePredictions() {
+            const container = document.getElementById('predictionsContainer');
+            
+            if (currentPredictions.length === 0) {
+                container.innerHTML = '<div>Loading...</div>';
+                return;
+            }
+            
+            container.innerHTML = currentPredictions.map((pred, idx) => {
+                const confidence = (pred.confidence * 100).toFixed(1);
+                const barClass = confidence >= 75 ? 'confidence-high' : 
+                                confidence >= 50 ? 'confidence-med' : 'confidence-low';
+                
+                return `
+                    <div class="prediction-item">
+                        <div class="prediction-header">
+                            <span class="prediction-label">${idx === 0 ? '🏆 ' : ''}${pred.label}</span>
+                            <span class="prediction-confidence">${confidence}%</span>
+                        </div>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar ${barClass}" style="width: ${confidence}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update sentence display
+        function updateSentence() {
+            const display = document.getElementById('sentenceDisplay');
+            
+            if (currentSentence.length === 0) {
+                display.innerHTML = '<em style="opacity: 0.5;">Your sentence will appear here...</em>';
+            } else {
+                display.innerHTML = currentSentence.map(word => 
+                    `<span class="sentence-word" onclick="speakWord('${word}')">${word}</span>`
+                ).join('');
+            }
+        }
+
+        // Add top prediction to sentence
+        function addWord() {
+            fetch('/add_word', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    currentSentence = data.sentence;
+                    updateSentence();
+                });
+        }
+
+        // Delete last word
+        function deleteLast() {
+            fetch('/delete_last', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    currentSentence = data.sentence;
+                    updateSentence();
+                });
+        }
+
+        // Clear sentence
+        function clearSentence() {
+            fetch('/clear_sentence', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    currentSentence = data.sentence;
+                    updateSentence();
+                });
+        }
+
+        // Speak sentence
+        function speakSentence() {
+            fetch('/speak_sentence', { method: 'POST' });
+        }
+
+        // Speak word
+        function speakWord(word) {
+            fetch('/speak_word', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ word: word })
+            });
+        }
+
+        // Update settings
+        function updateSettings() {
+            const settings = {
+                speech_enabled: document.getElementById('speechEnabled').checked,
+                auto_speak: document.getElementById('autoSpeak').checked,
+                volume: parseFloat(document.getElementById('volumeSlider').value) / 100
+            };
+            
+            fetch('/update_settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(settings)
+            });
+        }
+
+        // Update volume
+        function updateVolume() {
+            const value = document.getElementById('volumeSlider').value;
+            document.getElementById('volumeValue').textContent = value + '%';
+            updateSettings();
+        }
+
+        // Start updating
+        updateFrame();
+    </script>
+</body>
+</html>
