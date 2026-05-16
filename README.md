@@ -1,4 +1,4 @@
-# 🤟 ISL Recognition - Sign Language to Speech
+# ISL Recognition - Sign Language to Speech
 
 Real-time Indian Sign Language (ISL) recognition system with speech output using deep learning and MediaPipe.
 
@@ -6,7 +6,7 @@ Real-time Indian Sign Language (ISL) recognition system with speech output using
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15+-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-## ✨ Features
+##  Features
 
 - 🎯 **Real-time Recognition**: Recognizes 35 ISL gestures (A-Z, 1-9)
 - 🎤 **Speech Output**: Text-to-speech for recognized signs
@@ -15,7 +15,7 @@ Real-time Indian Sign Language (ISL) recognition system with speech output using
 - 🚀 **Fast**: Real-time inference at 10+ FPS
 - 💻 **Cross-platform**: Works on macOS, Linux, Windows
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -52,7 +52,7 @@ python inference/webapp_simple.py
 
 Open your browser to: **http://localhost:8080**
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Web Interface
 - Real-time video feed with hand tracking
@@ -60,13 +60,13 @@ Open your browser to: **http://localhost:8080**
 - Speech controls and sentence builder
 - Responsive design for all devices
 
-## 🎯 Recognized Gestures
+##  Recognized Gestures
 
 **Letters**: A-Z (26 letters)  
 **Numbers**: 1-9 (9 numbers)  
 **Total**: 35 gestures
 
-## 🏗️ Architecture
+##  Architecture
 
 ### Model
 - **Input**: 144D features (hand + pose landmarks)
@@ -80,7 +80,7 @@ Open your browser to: **http://localhost:8080**
 3. **Predict**: Deep learning model inference
 4. **Speak**: Text-to-speech output
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 isl-recognition/
@@ -98,7 +98,7 @@ isl-recognition/
 └── README.md             # This file
 ```
 
-## 📥 Download Model
+##  Download Model
 
 The trained model is not included in the repository (too large for Git).
 
@@ -144,7 +144,7 @@ CONFIDENCE_THRESHOLD = 0.5
 TOP_K_PREDICTIONS = 5
 ```
 
-## 🎓 Training
+##  Training
 
 ### Collect Data
 
@@ -160,7 +160,7 @@ python models/train_isl.py
 
 Training takes 30-60 minutes on CPU, 5-10 minutes on GPU.
 
-## 🌐 Expanding to 100+ Words
+##  Expanding to 100+ Words
 
 Want more vocabulary? Integrate WLASL dataset:
 
@@ -176,7 +176,7 @@ python integrate_kaggle_model.py \
 
 See `COMPLETE_GUIDE.md` for details.
 
-## 📊 Performance
+##  Performance
 
 | Model | Classes | Accuracy | Size | Speed |
 |-------|---------|----------|------|-------|
@@ -184,7 +184,7 @@ See `COMPLETE_GUIDE.md` for details.
 | WLASL-30 | 30 | 90-95% | 12MB | 10+ FPS |
 | WLASL-100 | 100 | 85-90% | 70MB | 8+ FPS |
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Webcam not detected
 ```bash
@@ -207,7 +207,7 @@ pip install pyttsx3 pyobjc
 ### Model not found
 Download model files to `checkpoints/` directory.
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions welcome! Please:
 
@@ -216,23 +216,22 @@ Contributions welcome! Please:
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
+##  License
 
 MIT License - see LICENSE file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **MediaPipe** by Google for hand tracking
 - **WLASL Dataset** for sign language videos
 - **TensorFlow** for deep learning framework
 
-## 📞 Support
+##  Support
 
-- 📧 Email: sk.mohammadshafi3044@gmail.com
-- 🐛 Issues: [GitHub Issues](https://github.com/mohammadshafishaik/SIGN-LANGUAGE-TO-SPEECH-AND-TEXT)
-- 📖 Docs: See `COMPLETE_GUIDE.md`
+- 📧 Email: yashasvikowshik@gmail.com
 
-## 🎯 Roadmap
+
+##  Roadmap
 
 - [ ] Mobile app (iOS/Android)
 - [ ] More languages (ASL, BSL)
@@ -242,6 +241,6 @@ MIT License - see LICENSE file for details.
 
 ---
 
-**Made with ❤️ for the deaf and hard-of-hearing community**
+**Made with  for the deaf and hard-of-hearing community**
 
-⭐ Star this repo if you find it helpful!
+ Star this repo if you find it helpful!
